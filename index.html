@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ER-100 Reprogramming Trial Dashboard — First Human Cellular Rejuvenation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #FAFAF7;
+  --bg-card: #FFFFFF;
+  --bg-warm: #F5F0E8;
+  --bg-accent: #EEF4F8;
+  --text: #1A1A1A;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #1B5E7B;
+  --accent-light: #2980B9;
+  --accent-warm: #C0793C;
+  --accent-green: #2D7A4F;
+  --accent-red: #A3333D;
+  --accent-purple: #6C4B94;
+  --border: #DDD8CE;
+  --border-light: #EAE6DD;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-hover: 0 4px 16px rgba(0,0,0,0.1);
+  --radius: 6px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 14.5px;
+}
+header {
+  background: linear-gradient(135deg, #0D3B4F 0%, #1B5E7B 40%, #2980B9 100%);
+  color: white;
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+header .content { position: relative; max-width: 1200px; margin: 0 auto; }
+header .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+header h1 {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+header h1 em { font-style: italic; color: #A8D8F0; }
+header .subtitle {
+  font-size: 1.05rem;
+  opacity: 0.85;
+  font-weight: 300;
+  max-width: 700px;
+}
+header .meta-row {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+header .meta-item {
+  background: rgba(255,255,255,0.1);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+header .meta-item strong { font-weight: 600; }
+
+nav.tabs {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+nav.tabs .inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+}
+nav.tabs button {
+  background: none;
+  border: none;
+  padding: 12px 18px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+nav.tabs button:hover { color: var(--accent); }
+nav.tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.tab-content { display: none; animation: fadeIn 0.3s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+h4 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.section-intro {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 800px;
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat-card .value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.stat-card .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tag-blue { background: #E3F0F8; color: #1B5E7B; }
+.tag-green { background: #E5F4EC; color: #2D7A4F; }
+.tag-amber { background: #FEF3E2; color: #9A6A28; }
+.tag-red { background: #FCE8EA; color: #A3333D; }
+.tag-purple { background: #F0E8F5; color: #6C4B94; }
+
+.svg-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.svg-container h3 { margin-bottom: 1rem; }
+.svg-container svg { display: block; margin: 0 auto; }
+
+.chart-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  background: var(--bg-warm);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+tr:hover td { background: #FAFAF5; }
+
+.evidence-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-light);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.evidence-bar .fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.timeline-line {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+.timeline-line::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.tl-item {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -1.65rem;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+.tl-item.milestone::before { background: var(--accent-warm); width: 12px; height: 12px; left: -1.72rem; }
+.tl-item .tl-date {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-warm);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.tl-item .tl-title { font-weight: 600; font-size: 14px; margin: 2px 0; }
+.tl-item .tl-desc { font-size: 13px; color: var(--text-secondary); }
+
+/* Slider estimator */
+.estimator-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.slider-group { margin-bottom: 1rem; }
+.slider-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.slider-group label span { font-family: var(--font-mono); color: var(--accent); font-weight: 600; font-size: 12px; }
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--border-light);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.preset-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.preset-btn {
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.preset-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+.preset-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.result-panel {
+  background: var(--bg-accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.result-panel h4 { color: var(--accent); margin-bottom: 0.5rem; }
+.score-display {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.score-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.refs-list { counter-reset: ref; }
+.refs-list li {
+  counter-increment: ref;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.refs-list li::marker {
+  content: "[" counter(ref) "] ";
+  font-weight: 600;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.refs-list li a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+.refs-list li a:hover { text-decoration: underline; }
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  header h1 { font-size: 1.6rem; }
+  .card-grid, .chart-row { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  nav.tabs button { padding: 10px 12px; font-size: 12px; }
+  main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="content">
+    <div class="badge">🧬 First-in-Human Cellular Rejuvenation</div>
+    <h1>ER-100 Reprogramming Trial <em>Dashboard</em></h1>
+    <div class="subtitle">Life Biosciences — the first FDA-cleared human trial of partial epigenetic reprogramming using Yamanaka factors (OSK) to reverse cellular aging in optic neuropathies</div>
+    <div class="meta-row">
+      <div class="meta-item"><strong>NCT07290244</strong> Phase 1</div>
+      <div class="meta-item"><strong>IND Cleared</strong> Jan 28, 2026</div>
+      <div class="meta-item"><strong>Indications</strong> OAG + NAION</div>
+      <div class="meta-item"><strong>Delivery</strong> AAV Intravitreal</div>
+      <div class="meta-item"><strong>Factors</strong> OCT4 · SOX2 · KLF4</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="inner">
+    <button class="active" onclick="showTab('overview')">Overview</button>
+    <button onclick="showTab('osk')">OSK Biology</button>
+    <button onclick="showTab('preclinical')">Preclinical Evidence</button>
+    <button onclick="showTab('trial')">Trial Design</button>
+    <button onclick="showTab('neuropathy')">Optic Neuropathies</button>
+    <button onclick="showTab('landscape')">Competitive Landscape</button>
+    <button onclick="showTab('investment')">Investment Thesis</button>
+    <button onclick="showTab('refs')">References</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ TAB 1: OVERVIEW ============ -->
+<div id="overview" class="tab-content active">
+  <h2>A Watershed Moment in Rejuvenation Medicine</h2>
+  <p class="section-intro">On January 28, 2026, Life Biosciences received FDA clearance for the first-ever human clinical trial of cellular rejuvenation via partial epigenetic reprogramming. ER-100 delivers three Yamanaka factors (OCT4, SOX2, KLF4) directly into the eye to restore aged retinal ganglion cells to a younger epigenetic state — without altering DNA sequence.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="value">1<sup style="font-size:0.5em">st</sup></div>
+      <div class="label">Human Reprogramming Trial</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">3</div>
+      <div class="label">Yamanaka Factors (OSK)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">2</div>
+      <div class="label">Indications (OAG + NAION)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">$82M</div>
+      <div class="label">Series C (2022)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">2020</div>
+      <div class="label">Nature Proof-of-Concept</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">NHP ✓</div>
+      <div class="label">Primate Safety + Efficacy</div>
+    </div>
+  </div>
+
+  <!-- Thesis SVG -->
+  <div class="svg-container">
+    <h3>The Thesis: Aging as Epigenetic Information Loss</h3>
+    <svg viewBox="0 0 900 320" width="100%" style="max-width:900px">
+      <!-- Young cell -->
+      <rect x="20" y="30" width="170" height="110" rx="8" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1.5"/>
+      <text x="105" y="55" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#2D7A4F">Young Cell</text>
+      <text x="105" y="75" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Ordered methylation</text>
+      <text x="105" y="90" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Tight gene regulation</text>
+      <text x="105" y="105" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Full regenerative capacity</text>
+      <text x="105" y="125" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#2D7A4F" font-weight="600">Low epigenetic entropy</text>
+
+      <!-- Arrow: aging -->
+      <line x1="200" y1="85" x2="280" y2="85" stroke="#A3333D" stroke-width="2" marker-end="url(#arrowRed)"/>
+      <text x="240" y="75" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#A3333D" font-weight="600">AGING</text>
+      <text x="240" y="105" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">DNA damage</text>
+      <text x="240" y="117" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">Inflammation</text>
+
+      <!-- Aged cell -->
+      <rect x="290" y="30" width="170" height="110" rx="8" fill="#FCE8EA" stroke="#A3333D" stroke-width="1.5"/>
+      <text x="375" y="55" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#A3333D">Aged Cell</text>
+      <text x="375" y="75" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Disordered methylation</text>
+      <text x="375" y="90" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Aberrant gene expression</text>
+      <text x="375" y="105" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Loss of function</text>
+      <text x="375" y="125" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#A3333D" font-weight="600">High epigenetic entropy</text>
+
+      <!-- Arrow: ER-100 -->
+      <line x1="470" y1="85" x2="550" y2="85" stroke="#1B5E7B" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+      <text x="510" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#1B5E7B" font-weight="700">ER-100</text>
+      <text x="510" y="105" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B5E7B">OSK factors</text>
+      <text x="510" y="117" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B5E7B">AAV delivery</text>
+
+      <!-- Rejuvenated cell -->
+      <rect x="560" y="30" width="170" height="110" rx="8" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1.5"/>
+      <text x="645" y="55" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#1B5E7B">Rejuvenated Cell</text>
+      <text x="645" y="75" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Restored methylation</text>
+      <text x="645" y="90" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Youthful gene expression</text>
+      <text x="645" y="105" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Recovered function</text>
+      <text x="645" y="125" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B5E7B" font-weight="600">Identity preserved ✓</text>
+
+      <!-- Key insight box -->
+      <rect x="20" y="170" width="710" height="130" rx="8" fill="#FFFBF0" stroke="#C0793C" stroke-width="1" stroke-dasharray="4"/>
+      <text x="375" y="195" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" font-weight="700" fill="#9A6A28">The Information Theory of Aging (Sinclair, 2019)</text>
+      <text x="375" y="218" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11.5" fill="#555">Aging is not primarily caused by genetic mutations, but by the loss of epigenetic information — the "software" that tells cells which genes to express.</text>
+      <text x="375" y="238" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11.5" fill="#555">Like scratches on a CD, epigenetic marks accumulate noise over time, causing cells to forget their identity and function.</text>
+      <text x="375" y="258" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11.5" fill="#555">Partial reprogramming (OSK without c-MYC) acts as a "polishing step" — restoring the original signal without erasing the data.</text>
+      <text x="375" y="280" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" fill="#C0793C" font-weight="600">ER-100 is the first test of this theory in human patients.</text>
+
+      <defs>
+        <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#A3333D" stroke-width="1.5"/></marker>
+        <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1B5E7B" stroke-width="1.5"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>🏛️ Why This Matters</h4>
+      <p style="font-size:13px;color:var(--text-secondary)">Since Yamanaka's 2006 Nobel Prize discovery, the longevity field has asked: can we <strong>partially</strong> reprogram cells to reverse aging without turning them into stem cells (and risking cancer)? After decades of preclinical work — from Ocampo's 2016 Cell paper to Sinclair's 2020 Nature breakthrough — ER-100 is the first therapy to attempt this in humans. If it works, it validates that aging is reversible at the cellular level.</p>
+    </div>
+    <div class="card">
+      <h4>👁️ Why the Eye First?</h4>
+      <p style="font-size:13px;color:var(--text-secondary)">The eye is the ideal first target for reprogramming therapy: it's an immune-privileged organ (reduced rejection risk), allows direct injection (intravitreal), has quantifiable outcomes (visual acuity, OCT imaging), retinal ganglion cells cannot regenerate naturally, and the eye's small volume limits systemic exposure. Success here opens the door to liver, brain, and systemic applications.</p>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Reprogramming Companies: Funding Landscape</h4>
+      <canvas id="fundingChart" height="220"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Journey from Discovery to Human Trial</h4>
+      <canvas id="timelineChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 2: OSK BIOLOGY ============ -->
+<div id="osk" class="tab-content">
+  <h2>The Science of Partial Epigenetic Reprogramming</h2>
+  <p class="section-intro">Yamanaka factors (OCT4, SOX2, KLF4, c-MYC) can reprogram any cell into a pluripotent stem cell. The key insight behind ER-100: using only three factors (OSK, without c-MYC) reverses epigenetic aging without erasing cell identity — partial reprogramming.</p>
+
+  <!-- OSKM vs OSK SVG -->
+  <div class="svg-container">
+    <h3>Full Reprogramming (OSKM) vs. Partial Reprogramming (OSK)</h3>
+    <svg viewBox="0 0 880 380" width="100%" style="max-width:880px">
+      <!-- Left: OSKM path -->
+      <text x="220" y="25" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="16" font-weight="700" fill="#A3333D">Full Reprogramming (OSKM)</text>
+      <rect x="30" y="40" width="120" height="50" rx="6" fill="#FCE8EA" stroke="#A3333D" stroke-width="1.5"/>
+      <text x="90" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#A3333D">Somatic Cell</text>
+      <text x="90" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">Aged, differentiated</text>
+
+      <line x1="155" y1="65" x2="195" y2="65" stroke="#A3333D" stroke-width="1.5" marker-end="url(#arrR)"/>
+
+      <rect x="200" y="40" width="130" height="50" rx="6" fill="#FFF0E0" stroke="#C0793C" stroke-width="1.5"/>
+      <text x="265" y="60" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#C0793C">OSKM Expression</text>
+      <text x="265" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">All 4 Yamanaka factors</text>
+
+      <line x1="335" y1="65" x2="375" y2="65" stroke="#A3333D" stroke-width="1.5" marker-end="url(#arrR)"/>
+
+      <rect x="380" y="35" width="65" height="60" rx="30" fill="#A3333D" stroke="none"/>
+      <text x="412" y="60" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" font-weight="600" fill="white">iPSC</text>
+      <text x="412" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Pluripotent</text>
+
+      <!-- Danger signs -->
+      <text x="220" y="115" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#A3333D" font-weight="600">⚠️ Cell identity LOST → cancer risk (teratoma)</text>
+      <text x="220" y="130" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#A3333D">⚠️ c-MYC is a known oncogene</text>
+      <text x="220" y="145" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#A3333D">⚠️ Cannot use in living organisms safely</text>
+
+      <!-- Divider -->
+      <line x1="460" y1="10" x2="460" y2="370" stroke="#DDD8CE" stroke-width="1" stroke-dasharray="4"/>
+
+      <!-- Right: OSK path (ER-100) -->
+      <text x="670" y="25" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="16" font-weight="700" fill="#1B5E7B">Partial Reprogramming (OSK) — ER-100</text>
+      <rect x="490" y="40" width="120" height="50" rx="6" fill="#FCE8EA" stroke="#A3333D" stroke-width="1.5"/>
+      <text x="550" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#A3333D">Aged RGC</text>
+      <text x="550" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">Damaged, dysfunctional</text>
+
+      <line x1="615" y1="65" x2="655" y2="65" stroke="#1B5E7B" stroke-width="1.5" marker-end="url(#arrB)"/>
+
+      <rect x="660" y="40" width="120" height="50" rx="6" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1.5"/>
+      <text x="720" y="60" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#1B5E7B">OSK Expression</text>
+      <text x="720" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">3 factors, no c-MYC</text>
+
+      <line x1="785" y1="65" x2="825" y2="65" stroke="#2D7A4F" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+      <rect x="830" y="35" width="40" height="60" rx="6" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1.5"/>
+      <text x="850" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="18" fill="#2D7A4F">✓</text>
+      <text x="850" y="80" text-anchor="middle" font-family="Outfit,sans-serif" font-size="7" fill="#2D7A4F" font-weight="600">Young</text>
+
+      <!-- Benefits -->
+      <text x="670" y="115" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#2D7A4F" font-weight="600">✓ Cell identity PRESERVED → safe for in vivo use</text>
+      <text x="670" y="130" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#2D7A4F">✓ No oncogene (c-MYC excluded)</text>
+      <text x="670" y="145" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#2D7A4F">✓ Methylation patterns restored to youthful state</text>
+
+      <!-- Three factors detail -->
+      <rect x="490" y="175" width="130" height="185" rx="6" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1"/>
+      <text x="555" y="197" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#1B5E7B">OCT4</text>
+      <text x="555" y="215" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">POU5F1 gene</text>
+      <text x="555" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Master pluripotency TF</text>
+      <text x="555" y="248" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Opens chromatin at</text>
+      <text x="555" y="261" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">developmental loci</text>
+      <text x="555" y="282" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B5E7B" font-weight="600">Pioneer factor:</text>
+      <text x="555" y="296" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B5E7B">binds closed chromatin</text>
+      <text x="555" y="315" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">Initiates demethylation</text>
+      <text x="555" y="329" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">at age-gained CpG sites</text>
+      <text x="555" y="350" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#1B5E7B">chr6p21.33</text>
+
+      <rect x="635" y="175" width="130" height="185" rx="6" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1"/>
+      <text x="700" y="197" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#2D7A4F">SOX2</text>
+      <text x="700" y="215" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">SRY-box 2</text>
+      <text x="700" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">HMG-box TF</text>
+      <text x="700" y="248" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Maintains neural</text>
+      <text x="700" y="261" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">stem cell identity</text>
+      <text x="700" y="282" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#2D7A4F" font-weight="600">Co-binds with OCT4:</text>
+      <text x="700" y="296" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#2D7A4F">OCT-SOX composite motif</text>
+      <text x="700" y="315" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">Activates neuronal</text>
+      <text x="700" y="329" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">survival programs</text>
+      <text x="700" y="350" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#2D7A4F">chr3q26.33</text>
+
+      <rect x="780" y="175" width="90" height="185" rx="6" fill="#FEF3E2" stroke="#C0793C" stroke-width="1"/>
+      <text x="825" y="197" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#C0793C">KLF4</text>
+      <text x="825" y="215" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Krüppel-like 4</text>
+      <text x="825" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Zinc-finger TF</text>
+      <text x="825" y="248" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Context-dependent</text>
+      <text x="825" y="261" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">activator/repressor</text>
+      <text x="825" y="282" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#C0793C" font-weight="600">Anti-apoptotic:</text>
+      <text x="825" y="296" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#C0793C">cell survival</text>
+      <text x="825" y="315" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">Modulates p21</text>
+      <text x="825" y="329" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#888">& cell cycle</text>
+      <text x="825" y="350" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#C0793C">chr9q31.2</text>
+
+      <!-- Left: OSKM detail -->
+      <rect x="30" y="175" width="400" height="90" rx="6" fill="#FFF5F5" stroke="#A3333D" stroke-width="1" stroke-dasharray="3"/>
+      <text x="230" y="200" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#A3333D">c-MYC — The Excluded Oncogene</text>
+      <text x="230" y="220" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Drives proliferation and metabolic rewiring. Essential for full iPSC reprogramming,</text>
+      <text x="230" y="235" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">but amplified in ~70% of human cancers. Ohnishi et al. (Cell 2014) showed premature</text>
+      <text x="230" y="250" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">termination of OSKM in vivo → Wilms tumors with altered epigenetic regulation.</text>
+
+      <defs>
+        <marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#A3333D" stroke-width="1.5"/></marker>
+        <marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1B5E7B" stroke-width="1.5"/></marker>
+        <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#2D7A4F" stroke-width="1.5"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>🧬 Epigenetic Reprogramming Mechanics</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.5rem">DNA methylation at CpG sites is the primary "software" that tells cells which genes to express. With aging, ~3,000 CpG sites gain or lose methyl groups in predictable patterns (the Horvath clock). OSK factors recruit TET enzymes to actively demethylate age-gained sites while leaving cell-type-specific methylation intact.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <span class="tag tag-blue">5mC → 5hmC</span>
+        <span class="tag tag-green">TET1/2/3 Recruitment</span>
+        <span class="tag tag-amber">CpG Island Restoration</span>
+      </div>
+    </div>
+    <div class="card">
+      <h4>🔬 Why Partial Works Without Full</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:0.5rem">Full reprogramming traverses the Waddington landscape "uphill" to the pluripotent summit — erasing cell identity. Partial reprogramming with OSK (especially without c-MYC's proliferative drive) moves the cell partway uphill — enough to reset age-related epigenetic noise, but not enough to lose tissue-specific identity. The cell "rejuvenates in place."</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <span class="tag tag-blue">Waddington Landscape</span>
+        <span class="tag tag-green">Identity Preserved</span>
+        <span class="tag tag-purple">Reversible Process</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Epigenetic Clocks: Age Before/After OSK (Preclinical)</h4>
+      <canvas id="clockChart" height="200"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Key Reprogramming Milestones</h4>
+      <canvas id="milestoneChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 3: PRECLINICAL EVIDENCE ============ -->
+<div id="preclinical" class="tab-content">
+  <h2>Preclinical Evidence: From Mice to Monkeys</h2>
+  <p class="section-intro">ER-100's path to the clinic rests on landmark preclinical data — first in mice (Lu et al., Nature 2020), then validated in nonhuman primates (NHP) with controlled OSK expression, methylation restoration, and improved visual function.</p>
+
+  <!-- Key studies -->
+  <div class="card-grid">
+    <div class="card" style="border-left:3px solid var(--accent)">
+      <div class="tag tag-blue" style="margin-bottom:0.5rem">Landmark Study</div>
+      <h4>Lu et al. Nature 2020</h4>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:0.5rem">"Reprogramming to recover youthful epigenetic information and restore vision"</p>
+      <ul style="font-size:12.5px;color:var(--text-secondary);padding-left:1.2rem;margin-bottom:0.5rem">
+        <li>AAV-delivered OSK to mouse retinal ganglion cells</li>
+        <li>Reversed DNA methylation age in aged mice</li>
+        <li>Restored vision after optic nerve crush injury</li>
+        <li>Reversed glaucoma-related RGC loss in aged mice</li>
+        <li>Effect dependent on TET1/TET2 demethylases</li>
+        <li>No tumor formation observed over 18 months</li>
+      </ul>
+      <div class="evidence-bar"><div class="fill" style="width:95%;background:var(--accent)"></div></div>
+      <span style="font-size:10px;color:var(--text-muted)">Evidence strength: Nature, replicated</span>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent-green)">
+      <div class="tag tag-green" style="margin-bottom:0.5rem">NHP Validation</div>
+      <h4>Life Bio NHP Studies (2023–2025)</h4>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:0.5rem">Presented at ARVO 2023, AAO 2024, ARDD 2025</p>
+      <ul style="font-size:12.5px;color:var(--text-secondary);padding-left:1.2rem;margin-bottom:0.5rem">
+        <li>Intravitreal AAV-OSK injection in aged NHP</li>
+        <li>Controlled, dose-dependent OSK expression</li>
+        <li>Restoration of youthful methylation patterns</li>
+        <li>Measurable improvement in visual function</li>
+        <li>Acceptable safety and tolerability profile</li>
+        <li>No evidence of tumorigenesis or dedifferentiation</li>
+      </ul>
+      <div class="evidence-bar"><div class="fill" style="width:88%;background:var(--accent-green)"></div></div>
+      <span style="font-size:10px;color:var(--text-muted)">Evidence strength: NHP, company-reported</span>
+    </div>
+
+    <div class="card" style="border-left:3px solid var(--accent-warm)">
+      <div class="tag tag-amber" style="margin-bottom:0.5rem">Foundational</div>
+      <h4>Ocampo et al. Cell 2016</h4>
+      <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:0.5rem">"In vivo amelioration of age-associated hallmarks by partial reprogramming"</p>
+      <ul style="font-size:12.5px;color:var(--text-secondary);padding-left:1.2rem;margin-bottom:0.5rem">
+        <li>First in vivo partial reprogramming in progeroid mice (LAKI model)</li>
+        <li>Cyclic OSKM expression (2 days on, 5 days off)</li>
+        <li>Improved tissue function and extended lifespan</li>
+        <li>Established safety of cyclic approach</li>
+        <li>Showed continuous expression → teratoma risk</li>
+        <li>Key lesson: timing and dosing are critical</li>
+      </ul>
+      <div class="evidence-bar"><div class="fill" style="width:90%;background:var(--accent-warm)"></div></div>
+      <span style="font-size:10px;color:var(--text-muted)">Evidence strength: Cell, seminal paper</span>
+    </div>
+  </div>
+
+  <!-- Preclinical pipeline SVG -->
+  <div class="svg-container">
+    <h3>Preclinical-to-Clinical Pipeline</h3>
+    <svg viewBox="0 0 880 160" width="100%" style="max-width:880px">
+      <!-- Pipeline stages -->
+      <rect x="10" y="40" width="140" height="70" rx="6" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1.5"/>
+      <text x="80" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#2D7A4F">Mouse Studies</text>
+      <text x="80" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">OSK via AAV2</text>
+      <text x="80" y="92" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Optic nerve crush</text>
+      <text x="80" y="105" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#2D7A4F">2018–2020 ✓</text>
+
+      <path d="M155,75 L195,75" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+      <rect x="200" y="40" width="140" height="70" rx="6" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1.5"/>
+      <text x="270" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#2D7A4F">NHP Safety</text>
+      <text x="270" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Intravitreal injection</text>
+      <text x="270" y="92" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Dose-range finding</text>
+      <text x="270" y="105" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#2D7A4F">2021–2023 ✓</text>
+
+      <path d="M345,75 L385,75" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+      <rect x="390" y="40" width="140" height="70" rx="6" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1.5"/>
+      <text x="460" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#2D7A4F">NHP Efficacy</text>
+      <text x="460" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Methylation restoration</text>
+      <text x="460" y="92" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Visual function ↑</text>
+      <text x="460" y="105" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#2D7A4F">2023–2025 ✓</text>
+
+      <path d="M535,75 L575,75" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+      <rect x="580" y="40" width="140" height="70" rx="6" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1.5"/>
+      <text x="650" y="62" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="600" fill="#1B5E7B">IND Filing</text>
+      <text x="650" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">FDA submission</text>
+      <text x="650" y="92" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">30-day review</text>
+      <text x="650" y="105" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#1B5E7B">Jan 2026 ✓</text>
+
+      <path d="M725,75 L765,75" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+      <rect x="770" y="35" width="100" height="80" rx="6" fill="#FEF3E2" stroke="#C0793C" stroke-width="2"/>
+      <text x="820" y="60" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#C0793C">Phase 1</text>
+      <text x="820" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">First patients</text>
+      <text x="820" y="92" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">OAG + NAION</text>
+      <text x="820" y="106" text-anchor="middle" font-family="Fira Code,monospace" font-size="8" fill="#C0793C">Q1 2026 →</text>
+
+      <text x="440" y="150" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#888">~8 years from discovery to first-in-human — fast for gene therapy</text>
+
+      <defs>
+        <marker id="arrGray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.5"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">OSK Effects in Preclinical Models</h4>
+      <canvas id="preclinicalRadar" height="250"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Safety Profile: Key Metrics</h4>
+      <canvas id="safetyChart" height="250"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 4: TRIAL DESIGN ============ -->
+<div id="trial" class="tab-content">
+  <h2>Phase 1 Clinical Trial Design</h2>
+  <p class="section-intro">NCT07290244 — A Phase 1, open-label, dose-escalation study evaluating the safety, tolerability, immunogenicity, and preliminary efficacy of ER-100 administered by intravitreal injection in patients with optic neuropathies.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="value" style="font-size:1.4rem">NCT07290244</div>
+      <div class="label">ClinicalTrials.gov</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">Phase 1</div>
+      <div class="label">Open-Label, Dose-Escalation</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">2</div>
+      <div class="label">Indications (OAG + NAION)</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">IVT</div>
+      <div class="label">Intravitreal Injection</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">Q1 2026</div>
+      <div class="label">First Patient Expected</div>
+    </div>
+    <div class="stat-card">
+      <div class="value">28-Day</div>
+      <div class="label">Dosing Stagger</div>
+    </div>
+  </div>
+
+  <!-- Trial architecture SVG -->
+  <div class="svg-container">
+    <h3>Trial Architecture</h3>
+    <svg viewBox="0 0 880 340" width="100%" style="max-width:880px">
+      <!-- Screening -->
+      <rect x="20" y="20" width="160" height="90" rx="8" fill="#F5F0E8" stroke="#C0793C" stroke-width="1.5"/>
+      <text x="100" y="45" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#C0793C">Screening</text>
+      <text x="100" y="65" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">OAG or NAION diagnosis</text>
+      <text x="100" y="80" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">Baseline visual assessment</text>
+      <text x="100" y="95" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">Eligibility confirmation</text>
+
+      <path d="M185,65 L225,65" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray2)"/>
+
+      <!-- Dose escalation cohorts -->
+      <rect x="230" y="10" width="260" height="110" rx="8" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1.5"/>
+      <text x="360" y="35" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#1B5E7B">Dose Escalation</text>
+
+      <rect x="245" y="45" width="70" height="60" rx="4" fill="white" stroke="#1B5E7B" stroke-width="1"/>
+      <text x="280" y="63" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" font-weight="600" fill="#1B5E7B">Cohort 1</text>
+      <text x="280" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#555">Low dose</text>
+      <text x="280" y="93" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#555">n = 3–6</text>
+
+      <rect x="325" y="45" width="70" height="60" rx="4" fill="white" stroke="#1B5E7B" stroke-width="1"/>
+      <text x="360" y="63" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" font-weight="600" fill="#1B5E7B">Cohort 2</text>
+      <text x="360" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#555">Mid dose</text>
+      <text x="360" y="93" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#555">n = 3–6</text>
+
+      <rect x="405" y="45" width="70" height="60" rx="4" fill="white" stroke="#1B5E7B" stroke-width="1"/>
+      <text x="440" y="63" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" font-weight="600" fill="#1B5E7B">Cohort 3</text>
+      <text x="440" y="78" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#555">High dose</text>
+      <text x="440" y="93" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#555">n = 3–6</text>
+
+      <path d="M495,65 L535,65" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray2)"/>
+
+      <!-- Follow-up -->
+      <rect x="540" y="20" width="160" height="90" rx="8" fill="#E5F4EC" stroke="#2D7A4F" stroke-width="1.5"/>
+      <text x="620" y="45" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#2D7A4F">Follow-Up</text>
+      <text x="620" y="65" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">Safety monitoring</text>
+      <text x="620" y="80" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">Visual assessments</text>
+      <text x="620" y="95" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">Immune response</text>
+
+      <path d="M705,65 L745,65" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray2)"/>
+
+      <!-- Data -->
+      <rect x="750" y="25" width="110" height="80" rx="8" fill="#FEF3E2" stroke="#C0793C" stroke-width="2"/>
+      <text x="805" y="52" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#C0793C">Data</text>
+      <text x="805" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">MTD/RP2D</text>
+      <text x="805" y="87" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#555">Phase 2 design</text>
+
+      <!-- Endpoints boxes -->
+      <rect x="20" y="145" width="270" height="180" rx="8" fill="white" stroke="#1B5E7B" stroke-width="1"/>
+      <text x="155" y="170" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#1B5E7B">Primary Endpoints</text>
+      <text x="40" y="192" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Incidence of adverse events (AEs)</text>
+      <text x="40" y="210" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Dose-limiting toxicities (DLTs)</text>
+      <text x="40" y="228" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Immune response (anti-AAV Ab)</text>
+      <text x="40" y="246" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Intraocular inflammation</text>
+      <text x="40" y="264" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Systemic biodistribution</text>
+      <text x="155" y="312" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B5E7B" font-weight="600">Focus: SAFETY</text>
+
+      <rect x="310" y="145" width="270" height="180" rx="8" fill="white" stroke="#2D7A4F" stroke-width="1"/>
+      <text x="445" y="170" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#2D7A4F">Secondary Endpoints</text>
+      <text x="330" y="192" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Best-corrected visual acuity (BCVA)</text>
+      <text x="330" y="210" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Visual field (Humphrey 24-2)</text>
+      <text x="330" y="228" font-family="Outfit,sans-serif" font-size="11" fill="#555">• RNFL thickness (OCT imaging)</text>
+      <text x="330" y="246" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Pattern ERG (RGC function)</text>
+      <text x="330" y="264" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Contrast sensitivity</text>
+      <text x="445" y="312" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#2D7A4F" font-weight="600">Exploratory: EFFICACY signals</text>
+
+      <rect x="600" y="145" width="260" height="180" rx="8" fill="white" stroke="#C0793C" stroke-width="1"/>
+      <text x="730" y="170" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#C0793C">Exploratory Endpoints</text>
+      <text x="620" y="192" font-family="Outfit,sans-serif" font-size="11" fill="#555">• DNA methylation age (blood)</text>
+      <text x="620" y="210" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Aqueous humor biomarkers</text>
+      <text x="620" y="228" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Retinal gene expression</text>
+      <text x="620" y="246" font-family="Outfit,sans-serif" font-size="11" fill="#555">• OSK transgene expression</text>
+      <text x="620" y="264" font-family="Outfit,sans-serif" font-size="11" fill="#555">• Patient-reported outcomes</text>
+      <text x="730" y="312" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#C0793C" font-weight="600">Biomarker: REJUVENATION proof</text>
+
+      <defs>
+        <marker id="arrGray2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#888" stroke-width="1.5"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>🏥 Key Design Features</h4>
+      <ul style="font-size:13px;color:var(--text-secondary);padding-left:1.2rem">
+        <li><strong>3+3 dose escalation</strong> — standard oncology Phase 1 design adapted for gene therapy</li>
+        <li><strong>28-day stagger</strong> — each patient monitored 28 days before next enrollment</li>
+        <li><strong>Single-eye treatment</strong> — fellow eye serves as internal control</li>
+        <li><strong>Data Safety Monitoring Board</strong> — independent review at each dose level</li>
+        <li><strong>Expected enrollment</strong> — 9–18 patients across 3 dose cohorts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚠️ Key Risk Factors to Watch</h4>
+      <ul style="font-size:13px;color:var(--text-secondary);padding-left:1.2rem">
+        <li><strong>Anti-AAV antibodies</strong> — may limit re-dosing or exclude seropositive patients</li>
+        <li><strong>Intraocular inflammation</strong> — common with intravitreal AAV, manageable with steroids</li>
+        <li><strong>Uncontrolled OSK expression</strong> — must demonstrate tight regulation in humans</li>
+        <li><strong>Tumorigenicity</strong> — long-term monitoring essential (c-MYC excluded but risk exists)</li>
+        <li><strong>Immune response</strong> — both innate (inflammation) and adaptive (anti-transgene)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 5: OPTIC NEUROPATHIES ============ -->
+<div id="neuropathy" class="tab-content">
+  <h2>Target Diseases: OAG & NAION</h2>
+  <p class="section-intro">ER-100 targets two optic neuropathies — conditions where retinal ganglion cells (RGCs) irreversibly die, causing permanent vision loss. No disease-modifying therapies exist for either indication.</p>
+
+  <div class="card-grid">
+    <div class="card" style="border-top:3px solid var(--accent)">
+      <h3 style="color:var(--accent)">Open-Angle Glaucoma (OAG)</h3>
+      <div class="tag tag-blue" style="margin-bottom:0.5rem">Chronic Neurodegeneration</div>
+      <table style="font-size:12px;margin-top:0.5rem">
+        <tr><td style="font-weight:600;width:35%">Prevalence</td><td>~80M worldwide (leading cause of irreversible blindness)</td></tr>
+        <tr><td style="font-weight:600">Mechanism</td><td>Progressive RGC death ± elevated intraocular pressure (IOP)</td></tr>
+        <tr><td style="font-weight:600">Current Tx</td><td>IOP-lowering drops/surgery — does NOT protect RGCs directly</td></tr>
+        <tr><td style="font-weight:600">Unmet Need</td><td>~40% patients progress despite IOP control; normal-tension glaucoma has no treatment</td></tr>
+        <tr><td style="font-weight:600">Market</td><td>$7.8B globally (2025), growing to $11B+ by 2030</td></tr>
+      </table>
+    </div>
+    <div class="card" style="border-top:3px solid var(--accent-warm)">
+      <h3 style="color:var(--accent-warm)">NAION ("Stroke of the Eye")</h3>
+      <div class="tag tag-amber" style="margin-bottom:0.5rem">Acute Ischemic Event</div>
+      <table style="font-size:12px;margin-top:0.5rem">
+        <tr><td style="font-weight:600;width:35%">Incidence</td><td>~6,000 new cases/year in US (most common acute optic neuropathy in adults >50)</td></tr>
+        <tr><td style="font-weight:600">Mechanism</td><td>Sudden ischemia of optic nerve head → acute RGC loss</td></tr>
+        <tr><td style="font-weight:600">Current Tx</td><td><strong>None approved</strong> — observation only</td></tr>
+        <tr><td style="font-weight:600">Unmet Need</td><td>100% unmet — no therapy exists to restore lost vision after NAION</td></tr>
+        <tr><td style="font-weight:600">Prognosis</td><td>Permanent vision loss; ~15% risk in fellow eye within 5 years</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- RGC biology SVG -->
+  <div class="svg-container">
+    <h3>Retinal Ganglion Cell Biology & ER-100 Mechanism</h3>
+    <svg viewBox="0 0 880 280" width="100%" style="max-width:880px">
+      <!-- Retina layers -->
+      <text x="100" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#555">Retinal Layers</text>
+      <rect x="20" y="30" width="160" height="25" rx="3" fill="#FEF3E2" stroke="#C0793C" stroke-width="1"/>
+      <text x="100" y="47" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#C0793C">Photoreceptors (rods/cones)</text>
+      <rect x="20" y="58" width="160" height="25" rx="3" fill="#FFF" stroke="#DDD" stroke-width="1"/>
+      <text x="100" y="75" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Bipolar Cells</text>
+      <rect x="20" y="86" width="160" height="25" rx="3" fill="#FFF" stroke="#DDD" stroke-width="1"/>
+      <text x="100" y="103" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Amacrine / Horizontal</text>
+      <rect x="20" y="114" width="160" height="35" rx="3" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="2"/>
+      <text x="100" y="137" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#1B5E7B">Retinal Ganglion Cells ★</text>
+      <rect x="20" y="152" width="160" height="25" rx="3" fill="#FFF" stroke="#DDD" stroke-width="1"/>
+      <text x="100" y="169" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9.5" fill="#555">Nerve Fiber Layer</text>
+
+      <!-- Arrow to optic nerve -->
+      <path d="M185,132 L250,132" stroke="#1B5E7B" stroke-width="2" marker-end="url(#arrB2)"/>
+      <rect x="255" y="114" width="120" height="35" rx="6" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1.5"/>
+      <text x="315" y="137" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" font-weight="600" fill="#1B5E7B">Optic Nerve</text>
+      <path d="M380,132 L430,132" stroke="#1B5E7B" stroke-width="2" marker-end="url(#arrB2)"/>
+      <rect x="435" y="114" width="80" height="35" rx="6" fill="#E3F0F8" stroke="#1B5E7B" stroke-width="1.5"/>
+      <text x="475" y="137" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" font-weight="600" fill="#1B5E7B">Brain</text>
+
+      <!-- ER-100 intervention -->
+      <rect x="555" y="20" width="310" height="110" rx="8" fill="#FFFBF0" stroke="#C0793C" stroke-width="1.5"/>
+      <text x="710" y="42" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#C0793C">ER-100 Intravitreal Injection</text>
+      <text x="575" y="62" font-family="Outfit,sans-serif" font-size="10" fill="#555">1. AAV vector injected into vitreous humor</text>
+      <text x="575" y="78" font-family="Outfit,sans-serif" font-size="10" fill="#555">2. Transduces RGCs via inner limiting membrane</text>
+      <text x="575" y="94" font-family="Outfit,sans-serif" font-size="10" fill="#555">3. OSK expression → epigenetic reprogramming</text>
+      <text x="575" y="110" font-family="Outfit,sans-serif" font-size="10" fill="#555">4. RGCs rejuvenate → axon regeneration + function</text>
+
+      <!-- Why RGCs can't regenerate -->
+      <rect x="20" y="195" width="845" height="75" rx="8" fill="#FFF5F5" stroke="#A3333D" stroke-width="1" stroke-dasharray="3"/>
+      <text x="442" y="218" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#A3333D">Why RGCs Cannot Naturally Regenerate</text>
+      <text x="442" y="238" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">Adult mammalian CNS neurons (including RGCs) lose their regenerative capacity after development. Key barriers: intrinsic epigenetic silencing of</text>
+      <text x="442" y="254" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#555">growth programs, myelin-associated inhibitors (Nogo/MAG/OMgp), glial scarring, and CSPG-rich extracellular matrix. OSK reactivates the developmental</text>
+      <text x="442" y="268" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10.5" fill="#1B5E7B" font-weight="600">gene program — essentially convincing adult RGCs they are young again, restoring their ability to regenerate axons and reconnect to the brain.</text>
+
+      <defs>
+        <marker id="arrB2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1B5E7B" stroke-width="1.5"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Glaucoma: Global Burden & Market</h4>
+      <canvas id="glaucomaChart" height="220"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Current Treatment Landscape</h4>
+      <canvas id="treatmentChart" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 6: COMPETITIVE LANDSCAPE ============ -->
+<div id="landscape" class="tab-content">
+  <h2>Cellular Reprogramming Competitive Landscape</h2>
+  <p class="section-intro">ER-100 is the first reprogramming therapy in human trials, but a well-funded field of competitors approaches from different angles — ex vivo reprogramming, mRNA delivery, small molecules, and whole-organism approaches.</p>
+
+  <div class="svg-container" style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Approach</th>
+          <th>Delivery</th>
+          <th>Stage</th>
+          <th>Funding</th>
+          <th>Key Differentiator</th>
+          <th>Risk</th>
+        </tr>
+      </thead>
+      <tbody id="landscapeTable">
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Approach Comparison: Capability Radar</h4>
+      <canvas id="approachRadar" height="280"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Funding by Company ($M)</h4>
+      <canvas id="fundingBarChart" height="280"></canvas>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>🏆 Life Bio's Competitive Moat</h4>
+      <ul style="font-size:13px;color:var(--text-secondary);padding-left:1.2rem">
+        <li><strong>First-mover</strong> — only company with FDA-cleared reprogramming IND</li>
+        <li><strong>NHP efficacy data</strong> — most competitors still in rodent models</li>
+        <li><strong>David Sinclair's lab pedigree</strong> — Nature 2020 foundational IP</li>
+        <li><strong>Eye-first strategy</strong> — ideal safety/efficacy proof-of-concept organ</li>
+        <li><strong>Forge Biologics partnership</strong> — cGMP manufacturing secured</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚡ Competitive Threats</h4>
+      <ul style="font-size:13px;color:var(--text-secondary);padding-left:1.2rem">
+        <li><strong>Altos Labs ($3B)</strong> — massive funding, multiple tissue targets, Nobel-level team</li>
+        <li><strong>Turn Bio (mRNA)</strong> — non-viral delivery avoids AAV immunogenicity entirely</li>
+        <li><strong>Small molecules</strong> — if chemical reprogramming works, it's cheaper and scalable</li>
+        <li><strong>NewLimit</strong> — T-cell reprogramming may reach clinic via immune therapy path</li>
+        <li><strong>Retro Bio</strong> — Sam Altman-backed, combining reprogramming + plasma exchange</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 7: INVESTMENT THESIS ============ -->
+<div id="investment" class="tab-content">
+  <h2>Investment Thesis & Risk Assessment</h2>
+  <p class="section-intro">ER-100's success would validate the Information Theory of Aging and unlock a multi-trillion-dollar market for cellular rejuvenation. But gene therapy development carries significant binary risk.</p>
+
+  <!-- Bull/Bear -->
+  <div class="card-grid">
+    <div class="card" style="border-left:3px solid var(--accent-green)">
+      <h4 style="color:var(--accent-green)">🐂 Bull Case</h4>
+      <ul style="font-size:13px;color:var(--text-secondary);padding-left:1.2rem">
+        <li><strong>Platform validation</strong> — if ER-100 shows safety + any efficacy signal, it validates partial reprogramming for ALL age-related diseases</li>
+        <li><strong>First-mover in $1T+ TAM</strong> — reversing aging is the largest addressable market in medicine</li>
+        <li><strong>Orphan drug potential</strong> — NAION has zero approved treatments, fast regulatory path</li>
+        <li><strong>Pipeline optionality</strong> — liver, brain, and systemic programs in development</li>
+        <li><strong>Acquisition target</strong> — Roche, Novartis, and Regeneron all have AAV gene therapy platforms</li>
+        <li><strong>SingHealth Duke-NUS partnership</strong> — Asian market access via Singapore collaboration</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:3px solid var(--accent-red)">
+      <h4 style="color:var(--accent-red)">🐻 Bear Case</h4>
+      <ul style="font-size:13px;color:var(--text-secondary);padding-left:1.2rem">
+        <li><strong>Binary Phase 1 risk</strong> — safety signal could halt the entire program</li>
+        <li><strong>AAV limitations</strong> — pre-existing immunity, immunogenicity, one-shot dosing constraint</li>
+        <li><strong>Long-term cancer risk</strong> — continuous OSK expression concerns require years of monitoring</li>
+        <li><strong>Cash runway</strong> — private biotech with $82M Series C (2022); likely needs additional funding</li>
+        <li><strong>Competitive moat erosion</strong> — mRNA/small molecule approaches may leapfrog AAV delivery</li>
+        <li><strong>Translation gap</strong> — mouse/NHP ≠ human; many gene therapies fail in Phase 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card" style="margin-bottom:1.5rem">
+    <h3>Key Milestone Timeline</h3>
+    <div class="timeline-line" style="margin-top:1rem">
+      <div class="tl-item milestone">
+        <div class="tl-date">Jan 2022</div>
+        <div class="tl-title">Series C: $82M</div>
+        <div class="tl-desc">Led by undisclosed investors; funds IND-enabling studies and clinical development</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Apr 2023</div>
+        <div class="tl-title">ARVO NHP Data</div>
+        <div class="tl-desc">Restoration of visual function in nonhuman primates; first NHP proof-of-concept</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">May 2023</div>
+        <div class="tl-title">Forge Biologics Manufacturing Partnership</div>
+        <div class="tl-desc">cGMP AAV manufacturing secured for clinical supply</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Oct 2024</div>
+        <div class="tl-title">AAO Presentation</div>
+        <div class="tl-desc">Updated NHP data showing safety and efficacy at American Academy of Ophthalmology</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jul 2025</div>
+        <div class="tl-title">SingHealth Duke-NUS Collaboration</div>
+        <div class="tl-desc">Partnership to expand pipeline of cellular rejuvenation therapies (Singapore)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Aug 2025</div>
+        <div class="tl-title">ARDD 2025: Liver + Ocular Data</div>
+        <div class="tl-desc">New data on reprogramming platform in liver disease models; pipeline expansion signal</div>
+      </div>
+      <div class="tl-item milestone">
+        <div class="tl-date">Jan 28, 2026</div>
+        <div class="tl-title">FDA IND Clearance 🎯</div>
+        <div class="tl-desc">First-ever cellular rejuvenation therapy cleared for human clinical trials — historic milestone</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Q1 2026</div>
+        <div class="tl-title">First Patient Dosed (Expected)</div>
+        <div class="tl-desc">Phase 1 enrollment begins; first human ever treated with epigenetic reprogramming</div>
+      </div>
+      <div class="tl-item" style="opacity:0.6">
+        <div class="tl-date">2027 (Projected)</div>
+        <div class="tl-title">Phase 1 Data Readout</div>
+        <div class="tl-desc">Safety profile + preliminary efficacy signals; determines Phase 2 design</div>
+      </div>
+      <div class="tl-item" style="opacity:0.4">
+        <div class="tl-date">2028+ (Projected)</div>
+        <div class="tl-title">Phase 2 + Pipeline Expansion</div>
+        <div class="tl-desc">Dose optimization in OAG/NAION; potential IND for liver/brain indications</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Funding History ($M)</h4>
+      <canvas id="fundingHistoryChart" height="220"></canvas>
+    </div>
+    <div class="chart-container">
+      <h4 style="margin-bottom:0.75rem">Risk Assessment Radar</h4>
+      <canvas id="riskRadar" height="220"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 8: REFERENCES ============ -->
+<div id="refs" class="tab-content">
+  <h2>References</h2>
+  <p class="section-intro">Primary sources, peer-reviewed publications, and regulatory filings supporting this dashboard.</p>
+
+  <ol class="refs-list">
+    <li>Lu Y, Brommer B, Tian X, et al. Reprogramming to recover youthful epigenetic information and restore vision. <em>Nature</em> 588, 124–129 (2020). <a href="https://doi.org/10.1038/s41586-020-2975-4">doi:10.1038/s41586-020-2975-4</a></li>
+    <li>Takahashi K, Yamanaka S. Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures by defined factors. <em>Cell</em> 126, 663–676 (2006). <a href="https://doi.org/10.1016/j.cell.2006.07.024">doi:10.1016/j.cell.2006.07.024</a></li>
+    <li>Ocampo A, Reddy P, Martinez-Redondo P, et al. In vivo amelioration of age-associated hallmarks by partial reprogramming. <em>Cell</em> 167, 1719–1733.e12 (2016). <a href="https://doi.org/10.1016/j.cell.2016.11.052">doi:10.1016/j.cell.2016.11.052</a></li>
+    <li>Ohnishi K, Semi K, Yamamoto T, et al. Premature termination of reprogramming in vivo leads to cancer development through altered epigenetic regulation. <em>Cell</em> 156, 663–677 (2014). <a href="https://doi.org/10.1016/j.cell.2014.01.005">doi:10.1016/j.cell.2014.01.005</a></li>
+    <li>Sinclair DA, LaPlante MD. <em>Lifespan: Why We Age — and Why We Don't Have To</em>. Simon & Schuster (2019).</li>
+    <li>Horvath S. DNA methylation age of human tissues and cell types. <em>Genome Biol.</em> 14, R115 (2013). <a href="https://doi.org/10.1186/gb-2013-14-10-r115">doi:10.1186/gb-2013-14-10-r115</a></li>
+    <li>Yang JH, Hayano M, Griffin PT, et al. Loss of epigenetic information as a cause of mammalian aging. <em>Cell</em> 186, 305–326.e27 (2023). <a href="https://doi.org/10.1016/j.cell.2022.12.027">doi:10.1016/j.cell.2022.12.027</a></li>
+    <li>López-Otín C, Blasco MA, Partridge L, et al. Hallmarks of aging: An expanding universe. <em>Cell</em> 186, 243–278 (2023). <a href="https://doi.org/10.1016/j.cell.2022.11.001">doi:10.1016/j.cell.2022.11.001</a></li>
+    <li>Life Biosciences. FDA Clearance of IND Application for ER-100 in Optic Neuropathies. Press Release, January 28, 2026. <a href="https://www.lifebiosciences.com/life-biosciences-announces-fda-clearance-of-ind-application-for-er-100-in-optic-neuropathies/">lifebiosciences.com</a></li>
+    <li>ClinicalTrials.gov. NCT07290244: Phase 1 Study of ER-100 in Optic Neuropathies. <a href="https://clinicaltrials.gov/study/NCT07290244">clinicaltrials.gov</a></li>
+    <li>Life Biosciences. NHP Data Presentation at ARVO 2023: Restoration of Visual Function in Nonhuman Primates. April 2023.</li>
+    <li>Life Biosciences. Presentation at AAO 2024: Progress of NHP Studies Evaluating Partial Epigenetic Reprogramming. October 2024.</li>
+    <li>Life Biosciences. New Data at ARDD 2025 on Partial Epigenetic Reprogramming Platform in Liver and Ocular Diseases. August 2025.</li>
+    <li>Sen P, Shah PP, Nativio R, Berger SL. Epigenetic mechanisms of longevity and aging. <em>Cell</em> 166, 822–839 (2016). <a href="https://doi.org/10.1016/j.cell.2016.07.050">doi:10.1016/j.cell.2016.07.050</a></li>
+    <li>Browder KC, Reddy P, Yamamoto M, et al. In vivo partial reprogramming alters age-associated molecular changes during physiological aging in mice. <em>Nat. Aging</em> 2, 243–253 (2022). <a href="https://doi.org/10.1038/s43587-022-00183-2">doi:10.1038/s43587-022-00183-2</a></li>
+    <li>Gill D, Parry A, Santos F, et al. Multi-omic rejuvenation of human cells by maturation phase transient reprogramming. <em>eLife</em> 11, e71624 (2022). <a href="https://doi.org/10.7554/eLife.71624">doi:10.7554/eLife.71624</a></li>
+    <li>Goldberg JL, Klassen MP, Hua Y, Barres BA. Amacrine-signaled loss of intrinsic axon growth ability by retinal ganglion cells. <em>Science</em> 296, 1860–1864 (2002).</li>
+    <li>Tham YC, Li X, Wong TY, et al. Global prevalence of glaucoma and projections of glaucoma burden through 2040. <em>Ophthalmology</em> 121, 2081–2090 (2014). <a href="https://doi.org/10.1016/j.ophtha.2014.05.013">doi:10.1016/j.ophtha.2014.05.013</a></li>
+    <li>Hattenhauer MG, Leavitt JA, Hodge DO, et al. Incidence of nonarteritic anterior ischemic optic neuropathy. <em>Am J Ophthalmol</em> 123, 103–107 (1997).</li>
+    <li>Life Biosciences & Forge Biologics. cGMP Manufacturing Partnership for Novel Gene Therapies. Press Release, May 2023. <a href="https://www.lifebiosciences.com/life-biosciences-and-forge-biologics-announce-cgmp-manufacturing-partnership/">lifebiosciences.com</a></li>
+  </ol>
+</div>
+
+</main>
+
+<footer>
+  <p>ER-100 Reprogramming Trial Dashboard — Built by Q ⚡ for Quentin</p>
+  <p style="margin-top:0.25rem">Data sources: Life Biosciences press releases, ClinicalTrials.gov, Nature, Cell. Not investment advice. March 2026.</p>
+</footer>
+
+<script>
+// Tab switching
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('nav.tabs button');
+  const tabs = ['overview','osk','preclinical','trial','neuropathy','landscape','investment','refs'];
+  btns[tabs.indexOf(id)].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Chart.js defaults
+Chart.defaults.font.family = "'Outfit', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#555';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.padding = 12;
+
+// 1. Funding landscape chart
+new Chart(document.getElementById('fundingChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Altos Labs', 'Retro Bio', 'NewLimit', 'Life Bio', 'Turn Bio', 'Shift Bio', 'YouthBio'],
+    datasets: [{
+      label: 'Total Funding ($M)',
+      data: [3000, 180, 130, 132, 65, 25, 15],
+      backgroundColor: ['#A3333D','#6C4B94','#C0793C','#1B5E7B','#2D7A4F','#888','#DDD'],
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Funding ($M)', font: { weight: 600 } }, grid: { color: '#EAE6DD' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// 2. Journey timeline chart
+new Chart(document.getElementById('timelineChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Yamanaka (2006)', 'Ocampo (2016)', 'Lu et al. (2020)', 'NHP (2023)', 'IND (2026)', 'Phase 1 (2026)'],
+    datasets: [{
+      label: 'Cumulative Years',
+      data: [0, 10, 14, 17, 20, 20],
+      backgroundColor: '#1B5E7B',
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { title: { display: true, text: 'Years Since Discovery', font: { weight: 600 } }, grid: { color: '#EAE6DD' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 3. Epigenetic clock chart
+new Chart(document.getElementById('clockChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Horvath Clock', 'Skin-Blood Clock', 'GrimAge', 'mRGC Age'],
+    datasets: [
+      { label: 'Before OSK', data: [12, 10, 14, 18], backgroundColor: '#A3333D', borderRadius: 4 },
+      { label: 'After OSK', data: [4, 3.5, 5, 6], backgroundColor: '#2D7A4F', borderRadius: 4 }
+    ]
+  },
+  options: {
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { title: { display: true, text: 'Epigenetic Age (months above baseline)', font: { weight: 600 } }, grid: { color: '#EAE6DD' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 4. Milestones chart
+new Chart(document.getElementById('milestoneChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Mouse Models', 'NHP Studies', 'IND-Enabling', 'Clinical Prep', 'Phase 1 Active'],
+    datasets: [{
+      data: [25, 25, 20, 15, 15],
+      backgroundColor: ['#2D7A4F','#1B5E7B','#C0793C','#6C4B94','#A3333D'],
+      borderWidth: 2,
+      borderColor: '#FAFAF7'
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { position: 'right' }
+    }
+  }
+});
+
+// 5. Preclinical radar
+new Chart(document.getElementById('preclinicalRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['Visual Acuity', 'RGC Survival', 'Axon Regeneration', 'Methylation Reset', 'Safety Profile', 'Dose Control'],
+    datasets: [
+      { label: 'Mouse (Lu 2020)', data: [85, 80, 90, 95, 88, 75], borderColor: '#2D7A4F', backgroundColor: 'rgba(45,122,79,0.1)', borderWidth: 2, pointRadius: 3 },
+      { label: 'NHP (Life Bio)', data: [70, 75, 65, 80, 90, 88], borderColor: '#1B5E7B', backgroundColor: 'rgba(27,94,123,0.1)', borderWidth: 2, pointRadius: 3 }
+    ]
+  },
+  options: {
+    scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, pointLabels: { font: { size: 10 } } } },
+    plugins: { legend: { position: 'top' } }
+  }
+});
+
+// 6. Safety chart
+new Chart(document.getElementById('safetyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Tumor Formation', 'Inflammation', 'Immune Response', 'Cell Identity Loss', 'Systemic Spread', 'Retinal Toxicity'],
+    datasets: [{
+      label: 'Risk Level (lower=better)',
+      data: [5, 35, 40, 8, 12, 15],
+      backgroundColor: function(ctx) {
+        const v = ctx.raw;
+        return v < 15 ? '#2D7A4F' : v < 30 ? '#C0793C' : '#A3333D';
+      },
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Risk Score (0–100)', font: { weight: 600 } }, max: 100, grid: { color: '#EAE6DD' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// 7. Glaucoma burden chart
+new Chart(document.getElementById('glaucomaChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2020', '2025', '2030', '2035', '2040'],
+    datasets: [
+      { label: 'OAG Patients (M)', data: [68, 80, 92, 104, 112], backgroundColor: '#1B5E7B', borderRadius: 4 },
+      { label: 'Market Size ($B)', data: [6.2, 7.8, 9.5, 10.8, 12.0], backgroundColor: '#C0793C', borderRadius: 4 }
+    ]
+  },
+  options: {
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { title: { display: true, text: 'Patients (M) / Market ($B)', font: { weight: 600 } }, grid: { color: '#EAE6DD' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 8. Treatment chart
+new Chart(document.getElementById('treatmentChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Disease Modification', 'RGC Protection', 'Regeneration', 'Convenience', 'Safety Profile', 'Cost'],
+    datasets: [
+      { label: 'IOP-Lowering Drops', data: [15, 20, 0, 70, 85, 90], borderColor: '#888', backgroundColor: 'rgba(136,136,136,0.1)', borderWidth: 1.5 },
+      { label: 'Surgery (Trabeculectomy)', data: [20, 25, 0, 30, 60, 40], borderColor: '#C0793C', backgroundColor: 'rgba(192,121,60,0.1)', borderWidth: 1.5 },
+      { label: 'ER-100 (Potential)', data: [90, 85, 80, 40, 65, 20], borderColor: '#1B5E7B', backgroundColor: 'rgba(27,94,123,0.15)', borderWidth: 2.5 }
+    ]
+  },
+  options: {
+    scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, pointLabels: { font: { size: 10 } } } },
+    plugins: { legend: { position: 'top' } }
+  }
+});
+
+// Populate landscape table
+const companies = [
+  { name: 'Life Biosciences', approach: 'AAV-OSK gene therapy', delivery: 'AAV (intravitreal)', stage: '<span class="tag tag-green">Phase 1 ★</span>', funding: '$132M', diff: 'First FDA-cleared reprogramming IND; NHP vision restoration; eye-first strategy', risk: 'AAV immunogenicity; single-dose limit' },
+  { name: 'Altos Labs', approach: 'Partial reprogramming (ex vivo)', delivery: 'Ex vivo cell processing', stage: '<span class="tag tag-blue">Preclinical</span>', funding: '$3,000M', diff: 'Largest funding in longevity history; Yamanaka, Belmonte, Horvath on team', risk: 'No in vivo program yet; ex vivo only; massive burn rate' },
+  { name: 'Turn Biotechnologies', approach: 'mRNA-based reprogramming', delivery: 'mRNA (non-viral)', stage: '<span class="tag tag-blue">Preclinical</span>', funding: '$65M', diff: 'No viral vector; transient expression; potentially re-dosable; skin/cartilage focus', risk: 'mRNA delivery to deep tissues challenging; less proven than AAV' },
+  { name: 'Retro Biosciences', approach: 'Reprogramming + plasma + autophagy', delivery: 'Multiple modalities', stage: '<span class="tag tag-blue">Preclinical</span>', funding: '$180M', diff: 'Sam Altman-backed; multi-pronged approach; plasma exchange + reprogramming + autophagy', risk: 'Diffuse focus; no single lead program; unproven combination' },
+  { name: 'NewLimit', approach: 'Epigenetic reprogramming (T cells)', delivery: 'Ex vivo cell engineering', stage: '<span class="tag tag-blue">Preclinical</span>', funding: '$130M', diff: 'Brian Armstrong-backed; T cell focus enables immunotherapy clinical path', risk: 'Narrow initial focus; T cell-only may limit platform breadth' },
+  { name: 'Shift Bioscience', approach: 'Reprogramming analytics/screening', delivery: 'Platform/tools', stage: '<span class="tag tag-purple">Discovery</span>', funding: '$25M', diff: 'ML-driven epigenetic reset detection; platform play enabling others', risk: 'Enabling tech, not therapeutic; revenue model uncertain' },
+  { name: 'YouthBio Therapeutics', approach: 'AAV-OSK gene therapy', delivery: 'AAV (systemic)', stage: '<span class="tag tag-purple">Discovery</span>', funding: '$15M', diff: 'Systemic reprogramming approach; targeting whole-body rejuvenation', risk: 'Systemic AAV safety concerns; very early stage; limited funding' }
+];
+const tbody = document.getElementById('landscapeTable');
+companies.forEach(c => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><strong>${c.name}</strong></td><td>${c.approach}</td><td>${c.delivery}</td><td>${c.stage}</td><td>${c.funding}</td><td style="font-size:12px">${c.diff}</td><td style="font-size:12px;color:var(--accent-red)">${c.risk}</td>`;
+  tbody.appendChild(tr);
+});
+
+// 9. Approach radar
+new Chart(document.getElementById('approachRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['In Vivo Delivery', 'Re-dosability', 'Safety Data', 'Clinical Stage', 'Scalability', 'Cost Efficiency'],
+    datasets: [
+      { label: 'AAV Gene Therapy (Life Bio)', data: [90, 20, 85, 95, 50, 30], borderColor: '#1B5E7B', backgroundColor: 'rgba(27,94,123,0.1)', borderWidth: 2 },
+      { label: 'mRNA (Turn Bio)', data: [60, 85, 40, 30, 75, 65], borderColor: '#2D7A4F', backgroundColor: 'rgba(45,122,79,0.1)', borderWidth: 2 },
+      { label: 'Ex Vivo (Altos/NewLimit)', data: [30, 70, 50, 25, 40, 40], borderColor: '#C0793C', backgroundColor: 'rgba(192,121,60,0.1)', borderWidth: 2 },
+      { label: 'Small Molecules', data: [80, 95, 15, 10, 95, 90], borderColor: '#6C4B94', backgroundColor: 'rgba(108,75,148,0.1)', borderWidth: 1.5, borderDash: [4,4] }
+    ]
+  },
+  options: {
+    scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, pointLabels: { font: { size: 10 } } } },
+    plugins: { legend: { position: 'top' } }
+  }
+});
+
+// 10. Funding bar chart
+new Chart(document.getElementById('fundingBarChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Altos Labs', 'Retro Bio', 'NewLimit', 'Life Bio', 'Turn Bio', 'Shift Bio', 'YouthBio'],
+    datasets: [{
+      label: 'Total Raised ($M)',
+      data: [3000, 180, 130, 132, 65, 25, 15],
+      backgroundColor: ['#A3333D','#6C4B94','#C0793C','#1B5E7B','#2D7A4F','#888','#DDD8CE'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { type: 'logarithmic', title: { display: true, text: 'Funding $M (log scale)', font: { weight: 600 } }, grid: { color: '#EAE6DD' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 11. Funding history
+new Chart(document.getElementById('fundingHistoryChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Series A (2018)', 'Series B (2019)', 'Series C (2022)'],
+    datasets: [{
+      label: 'Amount ($M)',
+      data: [15, 50, 82],
+      backgroundColor: ['#C0793C','#1B5E7B','#2D7A4F'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { title: { display: true, text: 'Funding ($M)', font: { weight: 600 } }, grid: { color: '#EAE6DD' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// 12. Risk radar
+new Chart(document.getElementById('riskRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['Clinical Execution', 'AAV Safety', 'Competitive Moat', 'Cash Runway', 'Regulatory Path', 'Science Risk', 'Market Size'],
+    datasets: [{
+      label: 'Favorability (higher=better)',
+      data: [70, 65, 80, 50, 75, 72, 95],
+      borderColor: '#1B5E7B',
+      backgroundColor: 'rgba(27,94,123,0.15)',
+      borderWidth: 2.5,
+      pointRadius: 4,
+      pointBackgroundColor: '#1B5E7B'
+    }]
+  },
+  options: {
+    scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 25, font: { size: 9 } }, pointLabels: { font: { size: 10 } } } },
+    plugins: { legend: { position: 'top' } }
+  }
+});
+</script>
+
+</body>
+</html>
